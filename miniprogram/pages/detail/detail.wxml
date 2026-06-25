@@ -1,0 +1,112 @@
+<!-- 民宿详情页 -->
+<view class="page">
+  <!-- Loading -->
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+  <!-- 内容 -->
+  <view wx:else>
+    <!-- 封面图 -->
+    <image
+      class="cover"
+      src="{{homestay.coverImage || 'https://picsum.photos/seed/default/800/400'}}"
+      mode="aspectFill"
+    />
+
+    <!-- 基本信息 -->
+    <view class="section">
+      <text class="name">{{homestay.name}}</text>
+      <view class="meta-row">
+        <text class="stars">{{renderStars(homestay.starRating)}}</text>
+        <text class="status" wx:if="{{homestay.status === 1}}">🟢 营业中</text>
+        <text class="status" wx:else>🔴 已停业</text>
+      </view>
+      <view class="address">📍 {{homestay.address}}</view>
+      <text class="phone" wx:if="{{homestay.phone}}">📞 {{homestay.phone}}</text>
+    </view>
+
+    <!-- 简介 -->
+    <view class="section" wx:if="{{homestay.description}}">
+      <view class="section-title">民宿简介</view>
+      <text class="desc">{{homestay.description}}</text>
+    </view>
+
+    <!-- 房型列表 -->
+    <view class="section">
+      <view class="section-title">可选房型</view>
+      <view wx:if="{{roomTypes.length === 0}}" class="empty">暂无可用房型</view>
+      <view
+        class="room-card"
+        wx:for="{{roomTypes}}"
+        wx:key="id"
+        data-room="{{item}}"
+        bindtap="onBookTap"
+      >
+        <view class="room-info">
+          <text class="room-name">{{item.name}}</text>
+          <text class="room-bed">🛏️ {{item.bedType || '未指定床型'}}</text>
+          <text class="room-detail">👥 最多 {{item.maxGuests}} 人  ·  {{item.area || '--'}}㎡</text>
+          <view class="room-amenities" wx:if="{{item.amenities}}">
+            <text wx:for="{{item.amenities}}" wx:key="*this" class="amenity-tag">{{item}}</text>
+          </view>
+        </view>
+        <view class="room-price">
+          <text class="price">¥{{item.basePrice}}</text>
+          <text class="per-night">/晚</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 入住须知 -->
+    <view class="section" wx:if="{{checkinInfo}}">
+      <view class="section-title">入住须知</view>
+      <view class="info-box">
+        <text>⏰ 入住：{{checkinInfo.checkinTime}} 退房：{{checkinInfo.checkoutTime}}</text>
+        <text wx:if="{{checkinInfo.cancellationPolicy}}" style="margin-top:8px; display:block;">
+          📋 退订政策：{{checkinInfo.cancellationPolicy}}
+        </text>
+        <text wx:if="{{checkinInfo.content}}" style="margin-top:8px; display:block; white-space:pre-line; color:#555;">
+          {{checkinInfo.content}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 返回按钮 -->
+    <button class="btn-secondary" bindtap="wx.navigateBack">← 返回列表</button>
+  </view>
+
+  <!-- 快捷预订面板（底部弹出） -->
+  <view class="booking-panel" wx:if="{{showBooking}}">
+    <view class="panel-overlay" bindtap="closeBooking"></view>
+    <view class="panel-content">
+      <view class="panel-header">
+        <text class="panel-title">预订：{{selectedRoom.name}}</text>
+        <text class="panel-close" bindtap="closeBooking">✕</text>
+      </view>
+
+      <view class="panel-body">
+        <view class="form-item">
+          <text class="form-label">入住日期</text>
+          <picker mode="date" value="{{checkinDate}}" bindchange="onCheckinDateChange">
+            <view class="picker">{{checkinDate}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label">离店日期</text>
+          <picker mode="date" value="{{checkoutDate}}" bindchange="onCheckoutDateChange">
+            <view class="picker">{{checkoutDate}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label">入住人数</text>
+          <picker mode="selector" range="{{selectedRoom.maxGuests ? [1,selectedRoom.maxGuests] : [1]}}" bindchange="onGuestsChange">
+            <view class="picker">{{guests}} 人</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="panel-footer">
+        <button class="btn-primary" bindtap="confirmBooking">提交预订</button>
+      </view>
+    </view>
+  </view>
+</view>

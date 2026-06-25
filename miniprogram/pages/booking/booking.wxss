@@ -1,0 +1,69 @@
+/* 预订页 */
+.page {
+  padding-bottom: 20px;
+}
+
+.section {
+  background: #fff;
+  margin: 10px 12px;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.label {
+  color: #999;
+}
+
+.remark-input {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.price-summary {
+  background: #fef9f4;
+  margin: 10px 12px;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.price-row.total {
+  border-top: 2px solid #ff6600;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6600;
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.price {
+  color: #ff6600;
+  font-weight: bold;
+}

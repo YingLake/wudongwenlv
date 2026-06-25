@@ -1,0 +1,30 @@
+<!-- 登录页 -->
+<view class="page">
+  <view class="login-box">
+    <view class="login-title">乌东文旅</view>
+    <view class="login-subtitle">住宿预订 · 用户登录</view>
+
+    <view class="form-item">
+      <input
+        class="login-input"
+        placeholder="请输入用户名"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+    <view class="form-item">
+      <input
+        class="login-input"
+        type="password"
+        placeholder="请输入密码"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <button class="btn-primary" bindtap="login" disabled="{{loading}}">
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+    <button class="btn-link" bindtap="register">没有账号？点击注册</button>
+  </view>
+</view>

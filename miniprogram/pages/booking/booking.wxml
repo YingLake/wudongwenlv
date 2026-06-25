@@ -1,0 +1,35 @@
+<!-- 预订提交页 -->
+<view class="page">
+  <view class="section">
+    <view class="section-title">预订信息</view>
+    <view class="info-row"><text class="label">民宿</text><text>{{homestayName}}</text></view>
+    <view class="info-row"><text class="label">房型</text><text>{{roomTypeName}}</text></view>
+    <view class="info-row"><text class="label">入住</text><text>{{checkinDate}}</text></view>
+    <view class="info-row"><text class="label">离店</text><text>{{checkoutDate}}</text></view>
+    <view class="info-row"><text class="label">共 {{nights}} 晚</text><text>¥{{basePrice}} × {{nights}} 晚</text></view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section">
+    <view class="section-title">备注（选填）</view>
+    <textarea
+      class="remark-input"
+      placeholder="如有特殊需求请在此说明..."
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+    />
+  </view>
+
+  <!-- 价格汇总 -->
+  <view class="price-summary">
+    <view class="price-row"><text>房费</text><text>¥{{basePrice}} × {{nights}} 晚</text></view>
+    <view class="price-row total"><text>合计</text><text class="price">¥{{totalPrice}}</text></view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view style="padding: 16px 12px;">
+    <button class="btn-primary" bindtap="submitOrder" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '确认预订'}}
+    </button>
+  </view>
+</view>
